@@ -106,12 +106,14 @@
     return true;
   }
   function caricaPanorama() {        // PC 6144 (webp, poi jpg), telefono 4096, sfocato 1024 se la scheda video è piccola
+    if (gl.isContextLost()) { aspetta = true; return; }   // contesto perso: si riparte quando il browser lo ridà
     var max = gl.getParameter(gl.MAX_TEXTURE_SIZE), poco = navigator.connection && navigator.connection.saveData;
     var chiave = (!poco && max >= 8192 && palco.clientWidth >= 900) ? 'panoPc' : (max >= 4096 ? 'panoTelefono' : 'panoSegnaposto');
     var base = palco.dataset[chiave], tipi = ['.webp', '.jpg'], n = 0;
     var img = new Image();
     img.onerror = function () { if (++n < tipi.length) img.src = base + tipi[n]; };
     img.onload = function () {
+      if (gl.isContextLost()) { aspetta = true; return; }
       var pot = (img.width & (img.width - 1)) === 0;
       var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
@@ -313,8 +315,18 @@
   // sul telefono il pass con la sala
   var largo = matchMedia('(min-width: 900px)').matches;
   vista.yaw = largo ? 45 : 82; vista.pitch = largo ? -8 : -14;
-  var gl_ok = preparaGL();
+  var gl_ok = preparaGL(), aspetta = false;
   if (!gl_ok) palco.classList.add('senza-3d');      // resta l'immagine ferma: niente punti sopra, le zone sotto funzionano
+  // contesto WebGL perso (memoria, app in sottofondo, GPU che riparte): si resta sull'immagine ferma e, quando il browser
+  // lo ridà, si rifanno programma e panorama. Mai il nero.
+  tela.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault(); pronto = false; aspetta = true; palco.classList.remove('vivo');
+  });
+  tela.addEventListener('webglcontextrestored', function () {
+    if (!aspetta) return;
+    aspetta = false; loc = {};
+    if (preparaGL()) { palco.classList.remove('senza-3d'); caricaPanorama(); }
+  });
   window.addEventListener('resize', function () { sporco = true; riparti(); });
   document.addEventListener('visibilitychange', riparti);
   if ('IntersectionObserver' in window) {
