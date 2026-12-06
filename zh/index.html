@@ -461,10 +461,17 @@ h3, .fatti b, .price, .faq summary, .giro li::before, .steps li::before { font-s
 #esempi .nastro figure { width: min(560px, 82vw); }
 #esempi .nastro figcaption { font-weight: 700; margin-top: 10px; }
 
-/* numeri: fascia lime dopo gli esempi */
-@media (min-width: 600px) and (max-width: 899px) { .numeri .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .numeri .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 36px; }
-  .numeri b { font-size: clamp(2.8rem, .6rem + 4.4vw, 6.6rem); } }
+/* numeri: fascia lime dopo gli esempi. Ogni numero resta nella sua colonna (06/12: «8.800+» usciva e copriva «64»):
+   4 colonne solo da 1200 px, il corpo segue la larghezza della colonna (cqi) e c'è un valore di riserva senza container query */
+@media (min-width: 600px) and (max-width: 1199px) { .numeri .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numeri b { font-size: clamp(2.8rem, 1rem + 4.5vw, 5rem); } }
+@media (min-width: 1200px) { .numeri .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 36px; }
+  .numeri b { font-size: clamp(2.8rem, .2rem + 3.4vw, 3.6rem); } }
+.numeri .wrap > div { min-width: 0; container-type: inline-size; }
+@supports (font-size: 1cqi) {
+  .numeri b { font-size: min(clamp(3.2rem, 1.2rem + 7vw, 9rem), 22cqi); }
+  @media (min-width: 600px) and (max-width: 1199px) { .numeri b { font-size: min(clamp(2.8rem, 1rem + 4.5vw, 6.6rem), 22cqi); } }
+  @media (min-width: 1200px) { .numeri b { font-size: min(clamp(2.8rem, .6rem + 4.4vw, 6.6rem), 22cqi); } } }
 
 /* prezzi: due schede, la prima nera */
 #cosa-si-paga .livelli { grid-template-columns: 1fr; gap: 16px; border-top: 0; }
