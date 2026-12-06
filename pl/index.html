@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://app.brigaplan.ai; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brigaplan · Profesjonalne kuchnie i bary projektowane z AI</title>
+<meta name="description" content="Wystarczy przesłać rzut lub opisać lokal: Brigaplan bezpłatnie przygotuje podgląd profesjonalnej kuchni lub baru. Następnie projekt kompleksowy i oferta od dystrybutorów i instalatorów z regionu.">
+<meta property="og:site_name" content="Brigaplan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brigaplan · Profesjonalne kuchnie i bary projektowane z AI">
+<meta property="og:description" content="Od rzutu lokalu do pełnego projektu. Pierwszy podgląd bezpłatnie, przygotowany przez AI i sprawdzony przez silnik.">
+<meta property="og:url" content="https://brigaplan.ai/pl/">
+<meta property="og:image" content="https://brigaplan.ai/media/brigaplan_og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Projekt 3D trattorii wykonany w Brigaplan">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brigaplan.ai/pl/">
+<link rel="alternate" hreflang="it" href="https://brigaplan.ai/">
+<link rel="alternate" hreflang="en" href="https://brigaplan.ai/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://brigaplan.ai/zh/">
+<link rel="alternate" hreflang="de" href="https://brigaplan.ai/de/">
+<link rel="alternate" hreflang="fr" href="https://brigaplan.ai/fr/">
+<link rel="alternate" hreflang="es" href="https://brigaplan.ai/es/">
+<link rel="alternate" hreflang="nl" href="https://brigaplan.ai/nl/">
+<link rel="alternate" hreflang="pt-PT" href="https://brigaplan.ai/pt/">
+<link rel="alternate" hreflang="pl" href="https://brigaplan.ai/pl/">
+<link rel="alternate" hreflang="x-default" href="https://brigaplan.ai/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Brigaplan", "logo": "https://brigaplan.ai/icona-512.png", "url": "https://brigaplan.ai/", "email": "info@brigaplan.ai"}</script>
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/icona-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/Archivo-100_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pagine.css">
+<style>
+body { background: var(--nero); color: #F4F4EF; }
+.ic { width: 22px; height: 22px; flex: none; }
+.mono { display: block; font: 500 .78rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #A9A9B1; margin-bottom: 14px; }
+.gigante { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.035em; margin: 0; }
+.gigante .lime { color: var(--lime); } :lang(zh) .gigante { line-height: 1.12; letter-spacing: 0; }
+main h2 { font-size: clamp(2.1rem, .9rem + 4.4vw, 5rem); font-weight: 850; font-stretch: 120%; line-height: .95; letter-spacing: -.03em; text-wrap: balance; }
+.btn-scuro { color: #F4F4EF; border-color: #4A4A55; background: transparent; }
+.btn-scuro:hover { background: #F4F4EF; color: var(--nero); }
+.top .btn-primary { color: var(--nero); }
+.azioni { display: flex; gap: 12px; flex-wrap: wrap; }
+.piccolo { font-size: .85rem; color: #A9A9B1; margin-top: 16px; } .piccolo a { color: var(--lime); }
+
+/* prima schermata: testo a sinistra, video intero a destra; sul telefono titolo, bottone e video stanno nello schermo */
+.eroe { padding-block: 64px 80px; position: relative; }
+.eroe-griglia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "testo schermo" "dopo schermo";
+  column-gap: clamp(28px, 4vw, 64px); row-gap: 0; align-items: start; }
+.eroe .testo { grid-area: testo; align-self: end; }
+.eroe .schermo { grid-area: schermo; align-self: center; min-width: 0; }
+.eroe .dopo { grid-area: dopo; }
+.eroe h1 { font-size: clamp(2.3rem, .3rem + 5.1vw, 5.6rem); max-width: none; }
+.eroe h1 span { display: block; text-wrap: balance; }
+.eroe .piccola { font: 800 clamp(1.1rem, .8rem + 1vw, 1.7rem)/1.2 var(--f-display); font-stretch: 112%; letter-spacing: -.01em; margin: .7em 0 0; color: #F4F4EF; }
+.eroe .azioni.prima { margin-top: 26px; }
+.eroe .sotto { font-size: 1.15rem; max-width: 30rem; color: #D6D6D0; margin: 26px 0 18px; }
+.giro { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #FAFAF8 url(/media/giro/giro_16x9_en_poster.jpg) center / cover no-repeat;
+  border: 1px solid #2E2E36; box-shadow: 0 50px 110px -50px rgba(205,255,58,.32); }
+.giro video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.giro .guarda { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3; display: inline-flex; align-items: center; gap: 10px;
+  font: 700 1.05rem/1 var(--f-body); color: var(--nero); background: var(--lime); border: 0; border-radius: 999px; padding: 14px 22px 14px 18px;
+  cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.3); white-space: nowrap; }
+.giro .guarda[hidden] { display: none; }
+.giro .guarda .ic { width: 20px; height: 20px; }
+.giro .guarda:focus-visible { outline: 3px solid var(--nero); outline-offset: 3px; }
+.nota-video { margin: 10px 2px 0; font-size: .82rem; color: #A9A9B1; }
+/* comandi del giro (versione 2): sotto il video, grandi abbastanza per il dito */
+.comandi { margin-top: 12px; display: grid; gap: 10px; }
+.comandi .riga { display: flex; align-items: center; gap: 8px; }
+.tasto { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid #3A3A44;
+  background: #16161A; color: #F4F4EF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tasto .ic { width: 20px; height: 20px; }
+.tasto:hover { border-color: var(--lime); }
+.tasto.grande { width: 52px; height: 52px; background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.tasto.grande .ic { width: 24px; height: 24px; }
+#giro-pausa .ic-play, #giro-pausa.fermo .ic-pausa { display: none; }
+#giro-pausa.fermo .ic-play { display: block; }
+.barra { position: relative; flex: 1; min-width: 0; height: 44px; margin-left: 6px; cursor: pointer; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.barra .binario { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #33333C; overflow: hidden; }
+.barra .pieno { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: var(--lime); }
+.barra .segno { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--nero); }
+.barra .pomo { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #F4F4EF;
+  box-shadow: 0 0 0 4px rgba(205,255,58,.28); pointer-events: none; }
+.barra:hover .pomo { box-shadow: 0 0 0 6px rgba(205,255,58,.4); }
+.tasto:focus-visible, .barra:focus-visible, .tappe button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.tappe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.tappe button { width: 100%; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 4px; border-radius: 12px; border: 1px solid #2E2E36; background: #16161A; color: #A9A9B1; font: 600 .78rem/1.1 var(--f-body);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tappe button b { font: 600 1rem/1 var(--f-mono); color: #F4F4EF; }
+.tappe button span { max-width: 100%; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.tappe button:hover { border-color: #5A5A66; }
+.tappe button[aria-current="step"] { background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.tappe button[aria-current="step"] b { color: var(--nero); }
+
+/* per chi è: 4 schede, ognuna porta alla sua pagina */
+.per-chi { border-top: 1px solid #26262C; }
+.schede { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.scheda { display: flex; flex-direction: column; gap: 10px; padding: 26px 22px 22px; border-radius: 18px; background: #16161A; border: 1px solid #2E2E36;
+  color: #F4F4EF; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
+.scheda:hover, .scheda:focus-visible { border-color: var(--lime); transform: translateY(-3px); }
+.scheda > .ic { width: 30px; height: 30px; color: var(--lime); }
+.scheda .chi { font: 500 .78rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #A9A9B1; margin-top: 6px; }
+.scheda h3 { font-size: 1.45rem; font-weight: 800; font-stretch: 112%; line-height: 1.08; margin: 0; text-wrap: balance; }
+.scheda p { color: #B9B9C0; font-size: .97rem; margin: 0; flex: 1; }
+.scheda .vai { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-weight: 700; margin-top: 8px; }
+.scheda .vai .ic { width: 18px; height: 18px; }
+
+.numeri { background: var(--lime); color: var(--nero); padding-block: 90px; }
+.numeri .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 60px; }
+.numeri b { display: block; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: clamp(3.2rem, 1.2rem + 7vw, 9rem); line-height: .9; letter-spacing: -.04em; }
+.numeri span { font-weight: 600; font-size: 1.15rem; }
+.dentro { padding-block: 110px; border-top: 1px solid #26262C; }
+.dentro h2 { max-width: 18ch; }
+.cornice { margin-top: 44px; border-radius: 22px; padding: 22px; background: #16161A; border: 1px solid #2E2E36; box-shadow: 0 60px 120px -60px rgba(205,255,58,.35);
+  display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: start; }
+.cornice .chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: .95rem; }
+.cornice .msg { padding: 12px 14px; border-radius: 14px; line-height: 1.5; }
+.cornice .msg .chi { display: block; font: 500 .72rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.cornice .cliente { background: #26262C; color: #F4F4EF; margin-left: 12%; } .cornice .cliente .chi { color: #A9A9B1; }
+.cornice .assistente { background: #0F0F12; color: #E4E4DD; border: 1px solid #2E2E36; border-left: 3px solid var(--lime); margin-right: 6%; } .cornice .assistente .chi { color: var(--lime); }
+.cornice figure img { width: 100%; height: auto; border-radius: 14px; display: block; background: #F7F6F1; }
+.cornice figcaption { color: #A9A9B1; font-size: .9rem; margin-top: 4px; } .cornice figcaption b { color: #F4F4EF; }
+.sez { padding-block: 110px; }
+.nota { color: #A9A9B1; font-size: .9rem; margin-top: 14px; }
+.nastro-box { overflow: hidden; margin-top: 40px; }
+.nastro { display: flex; gap: 18px; width: max-content; padding-inline: 20px; }
+.nastro figure { margin: 0; width: 380px; flex: none; }
+.nastro img { aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; width: 100%; height: auto; }
+.nastro figcaption { margin-top: 10px; font-weight: 600; } .nastro figcaption span { display: block; color: #A9A9B1; font-weight: 400; font-size: .92rem; }
+.bianca { background: var(--paper); color: var(--nero); }
+.bianca .mono { color: #55555E; } .bianca a { color: var(--cobalto); }
+.livelli { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 46px; border-top: 2px solid var(--nero); }
+.liv { padding: 26px 26px 6px 0; } .liv + .liv { padding-left: 26px; border-left: 1px solid #CFCFC8; }
+.liv h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; margin: 0 0 12px; } .liv p { color: #3C3C44; }
+.liv .prezzo { display: inline-block; font-family: var(--f-display); font-weight: 900; font-stretch: 120%; font-size: 2rem; margin: 0 0 14px; }
+.liv .prezzo .lancio { display: block; font-family: inherit; font-size: .8rem; font-weight: 700; font-stretch: 100%; color: #3C3C44; margin-top: 2px; }
+.liv .prezzo.si { background: var(--lime); padding: 2px 12px; border-radius: 10px; }
+.sotto-prezzi { margin-top: 28px; color: #3C3C44; }
+.cobalto { background: var(--cobalto); color: #FFFFFF; }
+.carte { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.carta { border: 1px solid rgba(255,255,255,.4); border-radius: 20px; padding: 30px; }
+.carta h3 { font-size: 1.6rem; font-weight: 800; font-stretch: 115%; margin: 14px 0 10px; } .carta p { color: #E6EAFF; }
+.carta a { color: #FFFFFF; font-weight: 600; }
+.faq { margin-top: 30px; border-top: 1px solid #26262C; }
+.faq details { border-bottom: 1px solid #26262C; }
+.faq summary { color: #F4F4EF; font-size: 1.4rem; padding: 22px 40px 22px 0; }
+.faq summary::after { color: var(--lime); top: 18px; }
+.faq details p { color: #A9A9B1; font-size: 1.1rem; max-width: 50rem; }
+.faq details p a { color: var(--lime); }
+.finale { padding-block: 130px 110px; text-align: center; border-top: 1px solid #26262C; }
+.finale .gigante { font-size: clamp(2.8rem, .5rem + 9vw, 10rem); }
+.finale .sotto { color: #A9A9B1; font-size: 1.2rem; margin: 28px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .eroe h1 span, .eroe .piccola { animation: sale 1s cubic-bezier(.2,.7,.2,1) both; } .eroe h1 span:nth-child(2) { animation-delay: .1s; } .eroe .piccola { animation-delay: .2s; }
+  @keyframes sale { from { opacity: 0; transform: translateY(.3em); } }
+  .nastro { animation: scorre 52s linear infinite; } .nastro-box:hover .nastro, .nastro-box:focus-within .nastro { animation-play-state: paused; }
+  @keyframes scorre { to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) { .nastro-box { overflow-x: auto; } .scheda { transition: none; } .scheda:hover { transform: none; } }
+@media (max-width: 1100px) { .schede { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .eroe-griglia { grid-template-columns: minmax(0, 1fr); grid-template-areas: "testo" "schermo" "dopo"; }
+  .eroe .schermo { margin-top: 26px; }
+  .numeri .wrap, .livelli, .carte { grid-template-columns: 1fr; } .liv + .liv { border-left: 0; padding-left: 0; border-top: 1px solid #CFCFC8; }
+  .nastro figure { width: 280px; } .dentro, .sez { padding-block: 80px; } .cornice { grid-template-columns: 1fr; padding: 14px; }
+}
+/* telefono: fascia e testata compatte, titolo su due righe, bottone a tutta larghezza, video quadrato */
+@media (max-width: 760px) {
+  .notice { font-size: .8rem; } .notice .wrap { padding-block: 5px; line-height: 1.3; }
+  .top .wrap { padding-block: 10px; }
+  .eroe { padding-block: 18px 54px; }
+  .eroe h1 { font-size: clamp(1.6rem, 8.1vw, 2.6rem); }       /* «Vedi la tua cucina» su una riga: a 100 px è largo 1073 px */
+  .eroe .piccola { font-size: 1.02rem; margin-top: .55em; }
+  .eroe .azioni.prima { margin-top: 16px; } .eroe .azioni.prima .btn { width: 100%; justify-content: center; }
+  .eroe .schermo { margin-top: 16px; }
+  .giro { aspect-ratio: 1 / 1; border-radius: 14px; background-image: url(/media/giro/giro_1x1_en_poster.jpg); }
+  .comandi { margin-top: 10px; gap: 8px; }
+  .tappe { gap: 5px; } .tappe button { min-height: 44px; padding: 4px 2px; } .tappe button b { font-size: 1.05rem; }
+  .tappe button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eroe .sotto { font-size: 1.05rem; margin-top: 22px; }
+  .schede { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+  .scheda { padding: 20px 18px 18px; } .scheda h3 { font-size: 1.3rem; }
+}
+.riga-perche{padding-block:56px}.riga-perche .wrap{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}.riga-perche .grande{font-size:1.35rem;font-weight:700;max-width:46ch;margin:0}
+/* home «wow» (decisioni_home_wow.py) */
+/* Home «wow» (schizzo della Chat sito, 26/11/2026): palco 360° in cima alla home, punti, schede, zone sotto. */
+.wow { position: relative; background: var(--nero); }
+.wow-palco {
+  position: relative; overflow: hidden; height: min(78svh, 680px); min-height: 440px;
+  background: #1A1A1E; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.wow-palco:active { cursor: grabbing; }
+.wow-palco:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+.wow-ferma, .wow-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wow-ferma { object-fit: cover; }
+.wow-tela { opacity: 0; transition: opacity .5s ease; }
+.wow-palco.vivo .wow-tela { opacity: 1; }
+.wow-palco::after {                       /* velo scuro in basso, per leggere il titolo */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 58%; pointer-events: none;
+  background: linear-gradient(to top, rgba(9,9,11,.92) 0%, rgba(9,9,11,.55) 45%, rgba(9,9,11,0) 100%);
+}
+.wow-in-alto {
+  position: absolute; z-index: 3; top: 14px; left: 0; right: 0; display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-start; pointer-events: none;
+}
+.wow-etichetta { white-space: nowrap; }
+.wow-aiuto { transition: opacity .4s ease; }
+.toccato .wow-aiuto { opacity: 0; }
+.wow-aiuto-tocco { display: none; }                         /* col dito: «di lato gira, su e giù scorre» */
+@media (pointer: coarse) { .wow-aiuto-mouse { display: none; } .wow-aiuto-tocco { display: block; } }
+
+@media (min-width: 900px) { .wow-in-alto { flex-direction: row; justify-content: space-between; } }
+.wow-etichetta, .wow-aiuto {
+  font: 500 .72rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; margin: 0;
+  background: rgba(9,9,11,.72); color: #F4F4EF; border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(6px);
+}
+.wow-aiuto { text-transform: none; letter-spacing: 0; font: 600 .82rem/1.3 var(--f-body); max-width: 22rem; }
+:lang(zh) .wow-etichetta { letter-spacing: 0; }
+
+.wow-testo { position: absolute; z-index: 2; left: 0; right: 0; bottom: 26px; pointer-events: none; }
+.wow-testo .wrap > * { pointer-events: none; }                 /* il testo non blocca i punti né il dito */
+.wow-testo a, .wow-testo button { pointer-events: auto; }
+.wow-testo h1 { font-size: clamp(2.2rem, .4rem + 5.6vw, 5.4rem); max-width: 14ch; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+:lang(zh) .wow-testo h1 { max-width: none; }
+.wow-testo h1 span { display: block; text-wrap: balance; }
+@media (max-width: 899px) { .wow-testo h1 { font-size: clamp(1.9rem, 8.6vw, 2.6rem); max-width: none; } }   /* titolo del 29/11 («Progetta la tua cucina con l'IA.»): 3 righe a 360 e 390 nelle 7 lingue */
+.wow-testo .piccola { font: 800 clamp(1.05rem, .8rem + .9vw, 1.6rem)/1.2 var(--f-display); font-stretch: 112%; margin: .55em 0 0; color: #F4F4EF; }
+.wow-testo .azioni { margin-top: 20px; }
+.wow-nota { font: 500 1rem/1.4 var(--f-body); color: #EDEDE6; max-width: 34rem; margin: .55em 0 0; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+
+/* punti: bottoni veri, area da 44 px */
+.wow-punti { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.wow-punto {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0;
+  background: transparent; cursor: pointer; pointer-events: auto; display: grid; place-items: center; color: var(--nero);
+  transition: opacity .25s ease;
+}
+.wow-punto.fuori { opacity: 0; pointer-events: none; }
+.wow-punto.fuori:focus-visible { opacity: 1; }
+.wow-punto .anello {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--lime); border: 3px solid var(--nero);
+  box-shadow: 0 0 0 2px rgba(205,255,58,.55), 0 4px 14px rgba(0,0,0,.4); display: grid; place-items: center;
+  font: 700 .72rem/1 var(--f-mono);
+}
+.wow-punto .anello::before {
+  content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--lime);
+  animation: wow-onda 2.4s ease-out infinite;
+}
+.wow-punto.a-sinistra .nome { left: auto; right: 36px; }
+.wow-punto .nome {
+  position: absolute; left: 36px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font: 700 .8rem/1 var(--f-body); color: #F4F4EF; background: rgba(9,9,11,.78); padding: 6px 9px; border-radius: 999px;
+}
+.wow-punto[aria-expanded="true"] .anello { background: #F4F4EF; box-shadow: 0 0 0 3px var(--lime), 0 4px 14px rgba(0,0,0,.4); }
+.wow-punto:focus-visible { outline: none; }
+.wow-punto:focus-visible .anello { outline: 3px solid #F4F4EF; outline-offset: 3px; }
+@keyframes wow-onda { from { transform: scale(1); opacity: .9; } to { transform: scale(2.3); opacity: 0; } }
+.senza-3d .wow-punti, .senza-3d .wow-aiuto { display: none; }
+.wow-palco:not(.vivo) .wow-punti { visibility: hidden; }   /* i punti solo sul panorama vero, non sull'immagine ferma */
+
+/* schede: sul telefono un foglio dal basso dentro il palco, sul PC un riquadro a destra */
+.wow-schede { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.wow-scheda {
+  pointer-events: auto; background: #F4F4EF; color: var(--nero); border-radius: 20px 20px 0 0; padding: 20px 20px 22px;
+  box-shadow: 0 -10px 40px rgba(0,0,0,.35); max-height: 62svh; overflow: auto; position: relative;
+  animation: wow-sale .28s ease-out;
+}
+.wow-scheda .zona { display: block; font: 500 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #55555E; }
+:lang(zh) .wow-scheda .zona { letter-spacing: 0; }
+.wow-scheda h2 { font-size: 1.45rem; line-height: 1.08; margin: 8px 44px 10px 0; outline: none; }
+.wow-scheda p { font-size: 1rem; line-height: 1.5; color: #2A2A30; }
+.wow-scheda .vai { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--cobalto);
+  min-height: 44px; }
+.wow-chiudi {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #C9C9C0;
+  background: transparent; color: var(--nero); display: grid; place-items: center; cursor: pointer;
+}
+.wow-chiudi svg { width: 20px; height: 20px; }
+.wow-chiudi:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 2px; }
+@keyframes wow-sale { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 900px) {
+  .wow-palco { height: min(86vh, 860px); }
+  .wow-schede { left: auto; right: 28px; top: 50%; bottom: auto; transform: translateY(-50%); width: 380px; }
+  .wow-scheda { border-radius: 20px; padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.4); max-height: none; }
+  .wow-scheda h2 { font-size: 1.7rem; }
+  .wow-testo { bottom: 44px; }
+  .wow-testo h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); max-width: 20ch; }
+  .wow-palco::after { height: 100%; width: 62%; inset: 0 auto 0 0;
+    background: linear-gradient(to right, rgba(9,9,11,.85) 0%, rgba(9,9,11,.5) 55%, rgba(9,9,11,0) 100%); }
+}
+
+/* zone sotto il palco: per chi non trascina, per la tastiera, per chi ha poco tempo */
+.wow-zone { padding-block: 18px 6px; }
+.wow-zone .mono { margin-bottom: 10px; }
+.wow-zone-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wow-zone-testa .mono { margin-bottom: 0; }
+.wow-muovi {
+  flex: none; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid #3A3A44; background: transparent;
+  color: #F4F4EF; font: 600 .88rem/1 var(--f-body); display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+}
+.wow-muovi svg { width: 18px; height: 18px; }
+.wow-muovi[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.wow-muovi:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.wow-zone-testa + .wow-chips { margin-top: 10px; }
+.wow-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+.wow-chip {
+  flex: none; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid #3A3A44; background: #16161A;
+  color: #F4F4EF; font: 600 .95rem/1 var(--f-body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.wow-chip b { font: 600 .8rem/1 var(--f-mono); color: var(--lime); }
+.wow-chip[aria-expanded="true"] { background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.wow-chip[aria-expanded="true"] b { color: var(--nero); }
+.wow-chip:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wow-tela, .wow-punto { transition: none; }
+  .wow-punto .anello::before { animation: none; display: none; }
+  .wow-scheda { animation: none; }
+  .wow-aiuto { transition: none; }
+}
+
+/* telefono girato: la cucina non supera lo schermo, sotto c'è sempre la pagina; niente pillola d'aiuto */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wow-palco { height: calc(100svh - 64px); min-height: 0; }
+  .wow-in-alto .wow-aiuto { display: none; }
+  .wow-testo { bottom: 14px; }
+  .wow-testo h1 { font-size: clamp(1.6rem, 1rem + 2.4vw, 2.4rem); max-width: none; }
+  .wow-testo .piccola { display: none; }
+  .wow-nota { font-size: .85rem; max-width: 30rem; }
+  .wow-testo .azioni { margin-top: 10px; }
+  .wow-scheda { max-height: 78svh; }
+}
+
+/* frecce ‹ › (Manuel 26/11): bottoni veri, area da 48 px, a metà altezza sopra il titolo; solo col panorama vivo */
+.wow-freccia {
+  position: absolute; z-index: 3; top: 40%; width: 48px; height: 48px; margin-top: -24px; padding: 0;
+  border: 1px solid rgba(244,244,239,.28); border-radius: 50%; background: rgba(9,9,11,.6); color: #F4F4EF;
+  display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px);
+  touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, color .2s ease;
+}
+.wow-freccia.sx { left: max(10px, env(safe-area-inset-left, 0px)); }
+.wow-freccia.dx { right: max(10px, env(safe-area-inset-right, 0px)); }
+.wow-freccia svg { width: 22px; height: 22px; }
+.wow-freccia:hover, .wow-freccia:active { background: var(--lime); color: var(--nero); }
+.wow-freccia:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.wow-palco:not(.vivo) .wow-freccia, .senza-3d .wow-freccia { display: none; }
+@media (min-width: 900px) { .wow-freccia { width: 52px; height: 52px; margin-top: -26px; top: 38%; } .wow-freccia.sx { left: 20px; } .wow-freccia.dx { right: 20px; } }
+@media (orientation: landscape) and (max-height: 500px) { .wow-freccia { top: 34%; } }
+@media (prefers-reduced-motion: reduce) { .wow-freccia { transition: none; } }
+
+/* bottone pausa del giro da solo (f0 26/11, WCAG 2.2.2): accanto all'etichetta, 44 px */
+.wow-riga { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wow-pausa {
+  pointer-events: auto; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(244,244,239,.28); border-radius: 50%;
+  background: rgba(9,9,11,.72); color: #F4F4EF; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+}
+.wow-pausa svg { width: 18px; height: 18px; }
+.wow-pausa .avvia, .wow-pausa.fermo .ferma { display: none; }
+.wow-pausa.fermo .avvia { display: block; }
+.wow-pausa:hover { background: var(--lime); color: var(--nero); }
+.wow-pausa:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.wow-palco:not(.vivo) .wow-pausa, .senza-3d .wow-pausa { display: none; }
+.eroe-dopo { padding-block: 48px 64px; } .eroe-dopo .eroe-griglia { grid-template-areas: "dopo schermo"; }
+@media (max-width: 960px) { .eroe-dopo .eroe-griglia { grid-template-areas: "schermo" "dopo"; } }
+/* home «tutta wow» (decisioni_home_tutta_wow.py) */
+/* Home «tutta wow» (Chat sito, 26/11/2026; versione A di 84, sì di Manuel). Solo la home; colori e caratteri del sito. */
+/* palco: «Muovi il telefono» in alto accanto alla pausa, «Come funziona ↓» in fondo sul PC */
+.wow-riga .wow-muovi { pointer-events: auto; }
+.wow-giu { display: none; }
+@media (min-width: 900px) {
+  .wow-giu { display: inline-flex; gap: 8px; align-items: center; position: absolute; z-index: 3; left: 50%; bottom: 18px;
+    transform: translateX(-50%); font: 500 .74rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #F4F4EF;
+    text-decoration: none; padding: 10px 14px; border-radius: 999px; }
+  .wow-giu:hover, .wow-giu:focus-visible { background: rgba(9,9,11,.6); outline: none; }
+  .wow-giu:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+}
+
+/* come funziona, 7 passi su carta */
+.htw-passi { background: var(--paper); color: var(--nero); padding-block: 110px 60px; }
+.htw-passi .mono { color: #55555E; }
+.htw-testa { display: grid; gap: 18px 60px; align-items: end; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.htw-testa h2 { margin: 0; max-width: 16ch; }
+.htw-sotto { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--muted); max-width: 36rem; }
+.htw-lista { list-style: none; margin: 0; padding: 0; }
+.htw-passo { display: grid; gap: 22px; padding-block: 40px; border-bottom: 1px solid var(--line); align-items: center; }
+.htw-fig { margin: 0; border-radius: 18px; overflow: hidden; background: var(--sheet); border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -40px rgba(9,9,11,.35); aspect-ratio: 16 / 9; }
+.htw-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.htw-num { display: inline-block; background: var(--lime); color: var(--nero); font-family: var(--f-display); font-weight: 900;
+  font-stretch: 125%; font-size: clamp(2.4rem, 1.6rem + 2.4vw, 4.2rem); line-height: 1; letter-spacing: -.03em; padding: 8px 12px 4px;
+  border-radius: 10px; margin-bottom: 16px; }
+.htw-txt h3 { font-family: var(--f-display); font-weight: 850; font-stretch: 115%; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.3rem);
+  line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+.htw-txt p { margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.5; max-width: 34rem; }
+.htw-past { display: inline-block; margin-top: 16px; font: 600 .72rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--nero); }
+.htw-past-gratis { background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.htw-past-chat { background: var(--cobalto); border-color: var(--cobalto); color: #FFFFFF; }
+@media (min-width: 900px) {
+  .htw-testa { grid-template-columns: 1.3fr 1fr; }
+  .htw-passo { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 64px; padding-block: 56px; }
+  .htw-passo:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }   /* stessa grandezza, cambia solo il lato */
+  .htw-passo:nth-child(even) .htw-fig { order: 2; }
+}
+@media (max-width: 899px) { .htw-passi { padding-block: 72px 30px; } .htw-passo { padding-block: 30px; } }
+
+/* assistente: subito dopo i passi, sul nero */
+.dentro { border-top: 0; }
+
+/* per chi è: su carta, schede chiare con un'immagine grande */
+.htw-carta { background: var(--paper); color: var(--nero); border-top: 0; }
+.htw-carta .mono { color: #55555E; }
+.htw-carta .scheda { background: var(--sheet); border-color: var(--line); color: var(--nero); padding-top: 0; overflow: hidden; }
+.htw-carta .scheda:hover, .htw-carta .scheda:focus-visible { border-color: var(--nero); }
+.htw-carta .scheda p { color: var(--muted); }
+.htw-carta .scheda .chi { color: #55555E; }
+.htw-carta .scheda .vai { color: var(--nero); }
+.htw-img { display: block; margin: 0 -22px 8px; aspect-ratio: 16 / 10; overflow: hidden; background: #E7E7E0; }
+.htw-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) and (min-width: 520px) { .htw-carta .schede { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* esempi: immagini grandi */
+#esempi .nastro figure { width: min(560px, 82vw); }
+#esempi .nastro figcaption { font-weight: 700; margin-top: 10px; }
+
+/* numeri: fascia lime dopo gli esempi. Ogni numero resta nella sua colonna (06/12: «8.800+» usciva e copriva «64»):
+   4 colonne solo da 1200 px, il corpo segue la larghezza della colonna (cqi) e c'è un valore di riserva senza container query */
+@media (min-width: 600px) and (max-width: 1199px) { .numeri .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numeri b { font-size: clamp(2.8rem, 1rem + 4.5vw, 5rem); } }
+@media (min-width: 1200px) { .numeri .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 36px; }
+  .numeri b { font-size: clamp(2.8rem, .2rem + 3.4vw, 3.6rem); } }
+.numeri .wrap > div { min-width: 0; container-type: inline-size; }
+@supports (font-size: 1cqi) {
+  .numeri b { font-size: min(clamp(3.2rem, 1.2rem + 7vw, 9rem), 22cqi); }
+  @media (min-width: 600px) and (max-width: 1199px) { .numeri b { font-size: min(clamp(2.8rem, 1rem + 4.5vw, 6.6rem), 22cqi); } }
+  @media (min-width: 1200px) { .numeri b { font-size: min(clamp(2.8rem, .6rem + 4.4vw, 6.6rem), 22cqi); } } }
+
+/* prezzi: due schede, la prima nera */
+#cosa-si-paga .livelli { grid-template-columns: 1fr; gap: 16px; border-top: 0; }
+#cosa-si-paga .liv, #cosa-si-paga .liv + .liv { padding: 30px; border: 1px solid var(--nero); border-radius: 22px; }
+#cosa-si-paga .liv:first-child { background: var(--nero); color: #F4F4EF; }
+#cosa-si-paga .liv:first-child p { color: #C9C9CF; }
+#cosa-si-paga .liv .prezzo.si { color: var(--nero); }   /* Manuel 29/11: «Gratis» scuro sul lime anche nel riquadro nero */
+@media (min-width: 900px) { #cosa-si-paga .livelli { grid-template-columns: 1fr 1fr; } }
+
+/* domande: titolo a sinistra, domande a destra, la prima aperta */
+@media (min-width: 900px) {
+  #domande .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: 60px; align-items: start; }
+  #domande .mono, #domande h2 { grid-column: 1; }
+  #domande .faq { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  #domande .piccolo { grid-column: 2; }
+}
+
+/* chiusura: il render della trattoria in grigio leggero sullo sfondo */
+.finale { position: relative; overflow: hidden; }
+.finale::before { content: ""; position: absolute; inset: 0; background: url("/media/home360/v3d/ferma_pc.jpg") center / cover no-repeat;
+  filter: grayscale(1); opacity: .16; pointer-events: none; }
+.finale .wrap { position: relative; }
+
+/* entrata delle fasce scorrendo: solo dove c'è animation-timeline e mai con «riduci movimento» */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .htw-passo, .htw-carta .scheda, #esempi figure { animation: htw-entra linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+@keyframes htw-entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.htw-passi .nota-lingua { margin: 36px 0 0; color: var(--muted); font-size: 1rem; max-width: 50rem; }
+/* passo 5: prima e dopo la modifica, affiancati */
+.htw-doppia { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); aspect-ratio: auto; }
+.htw-meta { position: relative; display: block; background: var(--sheet); aspect-ratio: 16 / 9; }
+.htw-meta img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.htw-etic { position: absolute; left: 10px; top: 10px; font: 600 .7rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--nero); color: #F4F4EF; padding: 5px 9px; border-radius: 999px; }
+.htw-meta + .htw-meta .htw-etic { background: var(--lime); color: var(--nero); }
+/* passo 5: la frase scritta in chat, come un fumetto */
+.htw-chat { margin: 18px 0 0 !important; max-width: 30rem; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--nero);
+  color: #F4F4EF !important; font-size: 1rem !important; line-height: 1.45; }
+@media (max-width: 599px) { .htw-doppia { grid-template-columns: 1fr; } }
+/* passo 2: i nomi delle zone sopra l'immagine (HTML, tradotti) */
+.htw-fig { position: relative; }
+.htw-zona { position: absolute; transform: translate(-50%, -50%); font: 600 clamp(.62rem, .5rem + .4vw, .8rem) var(--f-mono);
+  letter-spacing: .06em; text-transform: uppercase; background: rgba(9,9,11,.82); color: #F4F4EF; padding: 4px 8px; border-radius: 999px;
+  white-space: nowrap; pointer-events: none; }
+/* passo 3: legenda dei percorsi sopra l'immagine */
+.htw-legenda { position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; background: rgba(255,255,255,.92);
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font: 500 clamp(.62rem, .52rem + .35vw, .8rem) var(--f-body);
+  color: var(--nero); pointer-events: none; }
+.htw-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.htw-legenda i { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+.htw-chat-chi { display: block; font: 500 .68rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); margin-bottom: 4px; }
+:lang(zh) .htw-chat-chi { letter-spacing: 0; }
+</style>
+<script type="application/ld+json" data-seo="sito">{"@context": "https://schema.org", "@type": "WebSite", "name": "Brigaplan", "url": "https://brigaplan.ai/", "inLanguage": "pl", "description": "Wystarczy przesłać rzut lub opisać lokal: Brigaplan bezpłatnie przygotuje podgląd profesjonalnej kuchni lub baru. Następnie projekt kompleksowy i oferta od dystrybutorów i instalatorów z regionu.", "publisher": {"@type": "Organization", "name": "Brigaplan", "url": "https://brigaplan.ai/", "logo": "https://brigaplan.ai/icona-512.png"}}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Brigaplan, początek strony">
+      <svg class="lg9" viewBox="8 4 32 40" aria-hidden="true"><path fill="#CDFF3A" d="M8 12L16 4L32 4L32 12L16 12L16 20L32 20L32 28L16 28L16 36L32 36L32 44L8 44Z"/><path fill="#8FB51F" d="M32 4L32 4L40 12L40 17L33 24L40 31L40 36L32 44L32 44Z"/></svg>
+      <span translate="no">Briga<b>plan</b></span>
+    </a>
+    <nav class="nav" aria-label="Sekcje">
+      <a href="#per-chi">Dla kogo</a>
+      <a href="#esempi">Przykłady</a>
+      <a href="#cosa-si-paga">Ceny</a>
+      <a href="#domande">Pytania</a>
+    </nav>
+    <div class="top-azioni">
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu"><a href="/pl/come-funziona.html">Jak to działa i ceny</a><a href="/pl/domande.html">Pytania</a><a href="/pl/ristoratori.html">Restauratorzy</a><a href="/pl/rivenditori.html">Dystrybutorzy i instalatorzy</a><a href="/pl/architetti.html">Architekci i projektanci</a><a href="/pl/produttori.html">Producenci</a><a href="https://app.brigaplan.ai/accedi?lingua=en">Zaloguj się</a><div class="lingue-menu" translate="no"><a href="/" lang="it" hreflang="it">IT</a>
+        <a href="/en/" lang="en" hreflang="en">EN</a>
+        <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a href="/de/" lang="de" hreflang="de">DE</a>
+        <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+        <a href="/es/" lang="es" hreflang="es">ES</a>
+        <a href="/nl/" lang="nl" hreflang="nl">NL</a>
+        <a href="/pt/" lang="pt-PT" hreflang="pt-PT">PT</a>
+        <a href="/pl/" lang="pl" hreflang="pl">PL</a></div></nav></details>
+      <nav class="lingue" translate="no" aria-label="Język">
+        <a href="/" lang="it" hreflang="it">IT</a>
+        <a href="/en/" lang="en" hreflang="en">EN</a>
+        <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a href="/de/" lang="de" hreflang="de">DE</a>
+        <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+        <a href="/es/" lang="es" hreflang="es">ES</a>
+        <a href="/nl/" lang="nl" hreflang="nl">NL</a>
+        <a href="/pt/" lang="pt-PT" hreflang="pt-PT">PT</a>
+        <a href="/pl/" lang="pl" hreflang="pl" aria-current="page">PL</a>
+      </nav>
+      <a class="accedi" href="https://app.brigaplan.ai/accedi?lingua=en">Zaloguj się</a>
+      <a class="btn btn-primary btn-sm" href="https://app.brigaplan.ai/registrati?lingua=en">Wypróbuj bezpłatnie</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wow" aria-label="Przykładowa trattoria · wizualizacja 360°">
+  <div class="wow-palco" id="wow-palco" tabindex="0" role="group" aria-roledescription="360°" aria-label="Widok 360° przykładowej kuchni. Strzałki pozwalają się rozejrzeć."
+       data-pano-pc="/media/home360/v3d/cucina_360_pc" data-pano-telefono="/media/home360/v3d/cucina_360_telefono" data-pano-segnaposto="/media/home360/v3d/cucina_360_segnaposto">
+    <picture><source media="(min-width: 900px)" srcset="/media/home360/v3d/ferma_pc.jpg"><img class="wow-ferma" src="/media/home360/v3d/ferma_tel.jpg" alt="Kuchnia przykładowej trattorii na realistycznej wizualizacji: linia gotowania przy ścianie z piecem i okapem, wyspa i stoły do przygotowania, komora chłodnicza, zmywalnia z własnym okapem i wydawka na salę." fetchpriority="high" decoding="async"></picture>
+    <canvas class="wow-tela" aria-hidden="true"></canvas>
+    <button type="button" class="wow-freccia sx wow-js" aria-label="Obróć kuchnię w lewo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wow-freccia dx wow-js" aria-label="Obróć kuchnię w prawo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="wow-in-alto wrap"><div class="wow-riga"><p class="wow-etichetta">Przykładowa trattoria · wizualizacja 360°</p><button type="button" class="wow-pausa" data-ferma="Zatrzymaj obrót" data-riprendi="Wznów obrót" aria-label="Zatrzymaj obrót" hidden><svg class="ferma" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="avvia" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button><button type="button" class="wow-muovi" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9c-1.3 2-1.3 4 0 6M21 9c1.3 2 1.3 4 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Porusz telefonem</button></div><p class="wow-aiuto wow-aiuto-mouse wow-js" hidden>Kuchnię można obracać, przeciągając ją lub strzałkami. Dotknięcie punktu wyjaśnia, dlaczego coś tam stoi.</p><p class="wow-aiuto wow-aiuto-tocco wow-js" hidden>Kuchnię można obracać, przesuwając palcem w bok lub strzałkami.</p></div>
+    <div class="wow-punti wow-js" hidden><button type="button" class="wow-punto" data-zona="cottura" data-yaw="0.0" data-pitch="6.0" aria-label="Gotowanie: dlaczego tutaj" aria-expanded="false" aria-controls="wow-s-cottura"><span class="anello">1</span><span class="nome" aria-hidden="true">Gotowanie</span></button><button type="button" class="wow-punto" data-zona="preparazione" data-yaw="-67.8" data-pitch="-19.0" aria-label="Przygotowanie: dlaczego tutaj" aria-expanded="false" aria-controls="wow-s-preparazione"><span class="anello">2</span><span class="nome" aria-hidden="true">Przygotowanie</span></button><button type="button" class="wow-punto" data-zona="celle" data-yaw="-107.5" data-pitch="-1.1" aria-label="Komora chłodnicza: dlaczego tutaj" aria-expanded="false" aria-controls="wow-s-celle"><span class="anello">3</span><span class="nome" aria-hidden="true">Komora chłodnicza</span></button><button type="button" class="wow-punto" data-zona="lavaggio" data-yaw="-153.3" data-pitch="-8.8" aria-label="Zmywalnia: dlaczego tutaj" aria-expanded="false" aria-controls="wow-s-lavaggio"><span class="anello">4</span><span class="nome" aria-hidden="true">Zmywalnia</span></button><button type="button" class="wow-punto" data-zona="pass" data-yaw="90.4" data-pitch="5.0" aria-label="Wydawka: dlaczego tutaj" aria-expanded="false" aria-controls="wow-s-pass"><span class="anello">5</span><span class="nome" aria-hidden="true">Wydawka</span></button></div>
+    <div class="wow-testo"><div class="wrap"><h1 class="gigante"><span>Kuchnia projektowana z AI.</span><span class="lime">Najpierw podgląd.</span></h1><p class="piccola">Pierwszy podgląd 3D bezpłatnie, w kilka minut.</p><p class="wow-nota">To realistyczna wizualizacja. Pierwszy, bezpłatny podgląd jest w stylizowanym 3D.</p><div class="azioni prima"><a class="btn btn-primary" href="https://app.brigaplan.ai/registrati?lingua=en">Utwórz bezpłatny podgląd <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+    <a class="wow-giu" href="#come-funziona">Jak to działa <span aria-hidden="true">↓</span></a><div class="wow-schede"><article class="wow-scheda" id="wow-s-cottura" role="dialog" aria-labelledby="wow-t-cottura" hidden><span class="zona">1 · Gotowanie</span><h2 id="wow-t-cottura" tabindex="-1">Linia gotowania przy ścianie, pod własnym okapem</h2><p>Palniki i piec stoją w rzędzie wzdłuż ściany, pod jednym okapem: dym i opary są odciągane tam, gdzie powstają. Piec stoi na podstawie, na wysokości, która pozwala wstawiać potrawy bez schylania się.</p><a class="vai" href="/pl/come-funziona.html">Jak powstaje projekt <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="wow-chiudi" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></article><article class="wow-scheda" id="wow-s-preparazione" role="dialog" aria-labelledby="wow-t-preparazione" hidden><span class="zona">2 · Przygotowanie</span><h2 id="wow-t-preparazione" tabindex="-1">Produkty w zasięgu ręki kucharza</h2><p>Naprzeciw linii gotowania stoi wyspa pomocnicza z szafkami chłodniczymi pod blatem: kucharz odwraca się i ma wszystko pod ręką. Pozostałe stanowiska przygotowania są obok, wzdłuż ściany i na dużej wyspie.</p><a class="vai" href="/pl/come-funziona.html#cf-esempi">Więcej przykładów kuchni <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="wow-chiudi" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></article><article class="wow-scheda" id="wow-s-celle" role="dialog" aria-labelledby="wow-t-celle" hidden><span class="zona">3 · Komora chłodnicza</span><h2 id="wow-t-celle" tabindex="-1">Komora chłodnicza blisko przygotowania</h2><p>Zapasy są w komorze chłodniczej, kilka kroków od stołów, przy których się przygotowuje: na serwis wyjmuje się to, co potrzebne, a drzwi pozostają otwarte jak najkrócej.</p><a class="vai" href="#cosa-si-paga">Za co się płaci <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="wow-chiudi" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></article><article class="wow-scheda" id="wow-s-lavaggio" role="dialog" aria-labelledby="wow-t-lavaggio" hidden><span class="zona">4 · Zmywalnia</span><h2 id="wow-t-lavaggio" tabindex="-1">Zmywarka z własnym okapem</h2><p>Zmywarka kapturowa po otwarciu wypuszcza parę: dlatego ma własny okap, oddzielny od okapu nad linią gotowania. Zmywalnia jest na przeciwnym końcu kuchni niż wydawka, blisko drzwi, którymi wracają brudne naczynia: brudne naczynia nie krzyżują się z gotowymi daniami.</p><a class="vai" href="/pl/domande.html">Najczęstsze pytania <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="wow-chiudi" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></article><article class="wow-scheda" id="wow-s-pass" role="dialog" aria-labelledby="wow-t-pass" hidden><span class="zona">5 · Wydawka</span><h2 id="wow-t-pass" tabindex="-1">Wydawka na salę</h2><p>Wydawka wychodzi na salę: kelnerzy odbierają gotowe dania ze swojej strony, nie wchodząc do kuchni. Kucharz odkłada je na wydawkę, gdy tylko są gotowe, pod wiszącymi lampami, które utrzymują je w cieple.</p><a class="vai" href="/pl/come-funziona.html#cf-livelli">Co zawiera każdy poziom <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="wow-chiudi" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></article></div>
+  </div>
+</section>
+<section class="htw-passi" id="come-funziona" aria-labelledby="htw-passi-t"><div class="wrap"><div class="htw-testa"><div><span class="mono">Jak to działa</span><h2 id="htw-passi-t">Od rzutu do wizualizacji w siedmiu krokach.</h2></div><p class="htw-sotto">AI rysuje, silnik sprawdza zgodnie z zasadami fachu, a decyzja należy do użytkownika. Oto przykładowa trattoria, krok po kroku.</p></div><ol class="htw-lista"><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_1_640.webp 640w, /media/home-passi/af10af1566/passo_1_1280.webp 1280w, /media/home-passi/af10af1566/passo_1_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_1_1280.jpg" alt="Krok 1: Rzut lub opis lokalu" width="1280" height="720" loading="lazy" decoding="async"></picture></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">01</span><h3>Wystarczy przesłać rzut lub opisać lokal.</h3><p>Wystarczy też zdjęcie lub szkic z co najmniej jednym wymiarem. Bez rzutu asystent pyta o wymiary, drzwi i okna.</p></div></li><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_2_640.webp 640w, /media/home-passi/af10af1566/passo_2_1280.webp 1280w, /media/home-passi/af10af1566/passo_2_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_2_1280.jpg" alt="Krok 2: AI dzieli kuchnię na strefy" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="htw-zona" style="left:47.9%;top:28.5%">Przygotowanie</span><span class="htw-zona" style="left:73.5%;top:28.4%">Gotowanie</span><span class="htw-zona" style="left:31.5%;top:75.3%">Zmywalnia</span><span class="htw-zona" style="left:73.6%;top:74.9%">Wydawka</span><span class="htw-zona" style="left:28.1%;top:22.1%">Chłodzenie</span></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">02</span><h3>AI dzieli kuchnię na strefy.</h3><p>Chłodzenie, przygotowanie, gotowanie, zmywalnia i wydawka, każda na swoim miejscu.</p></div></li><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_3_640.webp 640w, /media/home-passi/af10af1566/passo_3_1280.webp 1280w, /media/home-passi/af10af1566/passo_3_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_3_1280.jpg" alt="Krok 3: Rozmieszcza urządzenia i wyznacza drogi" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="htw-legenda"><span><i style="background:#1D4ED8"></i>Czyste: towary i gotowe dania</span><span><i style="background:#C0262D"></i>Brudne: z sali do zmywalni</span></span></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">03</span><h3>Rozmieszcza urządzenia i wyznacza drogi.</h3><p>Silnik sprawdza każdą wersję zgodnie z zasadami fachu: przejścia, odległości, oddzielenie brudnego od czystego.</p></div></li><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_4_640.webp 640w, /media/home-passi/af10af1566/passo_4_1280.webp 1280w, /media/home-passi/af10af1566/passo_4_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_4_1280.jpg" alt="Krok 4: Podgląd w 3D" width="1280" height="720" loading="lazy" decoding="async"></picture></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">04</span><h3>Podgląd w 3D.</h3><p>Obraca się go palcem, na telefonie lub komputerze, z wyceną szacunkową urządzeń w trzech klasach. Pierwszy podgląd jest bezpłatny.</p><span class="htw-past htw-past-gratis">Gratis</span></div></li><li class="htw-passo"><figure class="htw-fig htw-doppia"><span class="htw-meta"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_5a_640.webp 640w, /media/home-passi/af10af1566/passo_5a_1280.webp 1280w" sizes="(min-width: 900px) 29vw, 50vw"><img src="/media/home-passi/af10af1566/passo_5a_1280.jpg" alt="Krok 5, przed zmianą" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="htw-etic">Przed</span></span><span class="htw-meta"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_5b_640.webp 640w, /media/home-passi/af10af1566/passo_5b_1280.webp 1280w" sizes="(min-width: 900px) 29vw, 50vw"><img src="/media/home-passi/af10af1566/passo_5b_1280.jpg" alt="Krok 5, po zmianie" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="htw-etic">Po</span></span></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">05</span><h3>Zmiany zleca się asystentowi.</h3><p>Przesunąć stół, wymienić urządzenie, dodać strefę: wystarczy napisać to na czacie, a silnik ponownie sprawdza nową wersję. Jedna zmiana jest wliczona w pierwszy podgląd; kolejne rozlicza się kredytami.</p><p class="htw-chat"><span class="htw-chat-chi">Przykładowa prośba</span>Wydłuż wyspę naprzeciw kuchenek do 2 metrów, ze stołem chłodniczym 3-drzwiowym.</p><span class="htw-past htw-past-chat">Przez czat</span></div></li><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_6_640.webp 640w, /media/home-passi/af10af1566/passo_6_1280.webp 1280w, /media/home-passi/af10af1566/passo_6_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_6_1280.jpg" alt="Krok 6: Projekt wykonawczy" width="1280" height="720" loading="lazy" decoding="async"></picture></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">06</span><h3>Projekt wykonawczy.</h3><p>Rzut z wymiarami, legenda, widoki z przyłączami, pełne 3D, pliki DXF i CSV: plansze dla ekipy montażowej.</p><span class="htw-past htw-past-pagamento">Płatne</span></div></li><li class="htw-passo"><figure class="htw-fig"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_7_640.webp 640w, /media/home-passi/af10af1566/passo_7_1280.webp 1280w, /media/home-passi/af10af1566/passo_7_1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw"><img src="/media/home-passi/af10af1566/passo_7_1280.jpg" alt="Krok 7: Realistyczna wizualizacja" width="1280" height="720" loading="lazy" decoding="async"></picture></figure><div class="htw-txt"><span class="htw-num" aria-hidden="true">07</span><h3>Realistyczna wizualizacja.</h3><p>Realistyczne obrazy kuchni, jak ten na górze strony, przygotowane na podstawie projektu, z wersji bez błędów. To osobna usługa.</p><span class="htw-past htw-past-opzionale">Opcjonalnie</span></div></li></ol><p class="nota-lingua">Serwis działa w języku angielskim, asystent mówi w języku użytkownika. Przepisy lokalne należy sprawdzić z miejscowym specjalistą. Ofertę na urządzenia i montaż można zamówić u dystrybutorów i instalatorów z regionu.</p></div></section>
+<section class="dentro"><div class="wrap"><span class="mono">Platforma</span><h2>Rozmowa z asystentem. Projekt powstaje obok.</h2>
+  <div class="cornice"><ol class="chat" aria-label="Przykładowa rozmowa z asystentem">
+        <li class="msg cliente"><span class="chi">Ja</span>Otwieram trattorię na 80 miejsc w Mediolanie, kuchnia lombardzka. Przesyłam rzut lokalu.</li>
+        <li class="msg assistente"><span class="chi">Asystent Brigaplan</span>Rzut otrzymany: kuchnia 9,20 x 5,60 m, drzwi na salę 80 cm, drzwi gospodarcze 90 cm.<br>Przed rysowaniem potrzebuję kilku odpowiedzi:<br>1. Co ile dni przychodzą dostawy?<br>2. Kuchnia gazowa czy elektryczna?<br>3. Komin do dachu czy filtry węglowe?<br>4. Urządzenia chłodnicze z wbudowanym agregatem czy z zewnętrznym?<br>Jeśli czegoś nie wiadomo, przyjmuję wartości standardowe i podaję, które zostały wybrane.</li>
+        <li class="msg cliente"><span class="chi">Ja</span>Dostawy trzy razy w tygodniu, kuchnia w całości indukcyjna, okap z wyrzutem przez dach, urządzenia chłodnicze z wbudowanym agregatem.</li>
+        <li class="msg assistente"><span class="chi">Asystent Brigaplan</span>Wersja 1 jest gotowa jako automatyczny szkic: silnik sprawdził ją według reguł, bez błędów, i jest widoczna obok. To funkcjonalny układ urządzeń. Na potrzeby inspekcji sanitarnej (we Włoszech: ASL), HACCP i straży pożarnej (we Włoszech: Vigili del fuoco) potrzebny jest projekt podpisany przez samodzielnie wybranego uprawnionego specjalistę.</li>
+      </ol>
+      <figure style="margin:0;display:grid;gap:10px">
+        <img class="tavola-img" src="/media/tavola_anteprima_b5_en.jpg" alt="Wynik: podgląd trattorii, rzut bez wymiarów ze strefami, stołami i drogami" width="1600" height="900" loading="lazy">
+        <figcaption class="didascalia"><b>Wynik.</b> Podgląd trattorii: rzut ze strefami, stołami i drogami, 3D i wycena szacunkowa urządzeń w trzech przedziałach cenowych, sprawdzone przez silnik.</figcaption>
+      </figure></div></div></section>
+<section class="sez per-chi htw-carta" id="per-chi"><div class="wrap"><span class="mono">Dla kogo</span><h2>Ścieżka dla każdego zawodu.</h2>
+  <div class="schede"><a class="scheda" href="/pl/ristoratori.html"><span class="htw-img"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_7_640.webp 640w, /media/home-passi/af10af1566/passo_7_1280.webp 1280w" sizes="(min-width: 900px) 300px, 50vw"><img src="/media/home-passi/af10af1566/passo_7_1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></span><span class="chi">Restauratorzy i osoby otwierające lokal</span><h3>Najpierw kuchnia do obejrzenia, potem wydatki.</h3><p>Bezpłatny podgląd 3D z wyceną szacunkową urządzeń w trzech przedziałach cenowych. Dalej projekt kompleksowy; ofertę na urządzenia i montaż można zamówić u dystrybutorów i instalatorów z regionu.</p><span class="vai">Co oferujemy <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scheda" href="/pl/rivenditori.html"><span class="htw-img"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_4_640.webp 640w, /media/home-passi/af10af1566/passo_4_1280.webp 1280w" sizes="(min-width: 900px) 300px, 50vw"><img src="/media/home-passi/af10af1566/passo_4_1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></span><span class="chi">Dystrybutorzy i instalatorzy</span><h3>Propozycje dla klientów w kilka minut.</h3><p>Z własnym logo i przyłączami z wymiarami przed rozpoczęciem budowy. Firmy sprzedające lub montujące kuchnie i bary otrzymują w abonamencie zapytania ofertowe od restauratorów z regionu.</p><span class="vai">Co oferujemy <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scheda" href="/pl/architetti.html"><span class="htw-img"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_6_640.webp 640w, /media/home-passi/af10af1566/passo_6_1280.webp 1280w" sizes="(min-width: 900px) 300px, 50vw"><img src="/media/home-passi/af10af1566/passo_6_1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></span><span class="chi">Architekci i projektanci</span><h3>Kuchnia w projekcie architekta.</h3><p>Strefy i przepływy już rozplanowane i sprawdzone przez silnik. W projekcie kompleksowym jest plik DXF do wstawienia we własne plansze.</p><span class="vai">Co oferujemy <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scheda" href="/pl/produttori.html"><span class="htw-img"><picture><source type="image/webp" srcset="/media/home-passi/af10af1566/passo_3_640.webp 640w, /media/home-passi/af10af1566/passo_3_1280.webp 1280w" sizes="(min-width: 900px) 300px, 50vw"><img src="/media/home-passi/af10af1566/passo_3_1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></span><span class="chi">Producenci</span><h3>Urządzenia producenta, z właściwymi wymiarami.</h3><p>W katalogu ponad 8 800 urządzeń 64 marek, z wymiarami potwierdzonymi przez karty katalogowe, katalogi i rysunki producentów. W projekcie kompleksowym marka i kod produktu pojawiają się tylko u producentów, którzy dołączyli do Brigaplan.</p><span class="vai">Co oferujemy <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
+<section class="sez" id="esempi"><div class="wrap"><span class="mono">Przykłady</span><h2>Wykonano w Brigaplan.</h2><p class="nota">Obrazy to wizualizacje projektów; bezpłatny podgląd jest w stylizowanym 3D.</p></div>
+  <div class="nastro-box" tabindex="0" aria-label="Przykładowe projekty"><div class="nastro"><figure><img src="/media/galleria/h03_3d.jpg" alt="3D projektu: Restauracja, 120 miejsc" loading="lazy" width="1200" height="750"><figcaption>Restauracja, 120 miejsc<span>Kuchnia z wyspą 10 × 7 m · indukcja</span></figcaption></figure><figure><img src="/media/galleria/e06_3d.jpg" alt="3D projektu: Pizzeria z piecem elektrycznym, 60 miejsc" loading="lazy" width="1200" height="750"><figcaption>Pizzeria z piecem elektrycznym, 60 miejsc<span>Kuchnia i pracownia na 6 × 4,5 m</span></figcaption></figure><figure><img src="/media/galleria/h08_3d.jpg" alt="3D projektu: Bar z kuchnią, 60 miejsc" loading="lazy" width="1200" height="750"><figcaption>Bar z kuchnią, 60 miejsc<span>Kuchnia 5 × 4 m · gaz</span></figcaption></figure><figure><img src="/media/galleria/e10_3d.jpg" alt="3D projektu: Sushi all you can eat, 260 miejsc" loading="lazy" width="1200" height="750"><figcaption>Sushi all you can eat, 260 miejsc<span>Kuchnia gorąca i sushi na 10 × 6 m</span></figcaption></figure><figure><img src="/media/galleria/e12_3d.jpg" alt="3D projektu: Trattoria w korytarzu, 35 miejsc" loading="lazy" width="1200" height="750"><figcaption>Trattoria w korytarzu, 35 miejsc<span>Kuchnia 5 × 3,5 m</span></figcaption></figure><figure><img src="/media/galleria/e13_3d.jpg" alt="3D projektu: Restauracja z kuchnią w kształcie litery L, 100 miejsc" loading="lazy" width="1200" height="750"><figcaption>Restauracja z kuchnią w kształcie litery L, 100 miejsc<span>8 × 4 m i narożnik na zmywalnię</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/h03_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Restauracja, 120 miejsc<span>Kuchnia z wyspą 10 × 7 m · indukcja</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/e06_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Pizzeria z piecem elektrycznym, 60 miejsc<span>Kuchnia i pracownia na 6 × 4,5 m</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/h08_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Bar z kuchnią, 60 miejsc<span>Kuchnia 5 × 4 m · gaz</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/e10_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Sushi all you can eat, 260 miejsc<span>Kuchnia gorąca i sushi na 10 × 6 m</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/e12_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Trattoria w korytarzu, 35 miejsc<span>Kuchnia 5 × 3,5 m</span></figcaption></figure><figure aria-hidden="true"><img src="/media/galleria/e13_3d.jpg" alt="" loading="lazy" width="1200" height="750"><figcaption>Restauracja z kuchnią w kształcie litery L, 100 miejsc<span>8 × 4 m i narożnik na zmywalnię</span></figcaption></figure></div></div></section>
+<section class="numeri" id="numeri"><div class="wrap"><div><b>8.800+</b><span>urządzeń z wymiarami producentów</span></div><div><b>64</b><span>marek</span></div><div><b>40+</b><span>reguł mierzonych automatycznie w każdej wersji</span></div><div><b>Gratis</b><span>podgląd</span></div></div></section>
+<section class="sez bianca" id="cosa-si-paga"><div class="wrap"><span class="mono">Ceny</span><h2>Pierwszy podgląd jest bezpłatny.</h2>
+  <div class="livelli"><div class="liv"><span class="prezzo si">Gratis</span><h3>Podgląd</h3><p>Rzut ze strefami i stołami, stylizowane 3D do obracania, wycena szacunkowa urządzeń w trzech klasach (ekonomiczna, średnia, wysoka) według cen katalogowych, łącznie i dla każdej strefy, bez transportu, montażu, przyłączy, instalacji i VAT.</p></div><div class="liv"><span class="prezzo">od 39 €<small class="lancio">cena na start</small></span><h3>Projekt kompleksowy</h3><p>Rzut z wymiarami, legenda z typem, wymiarami, zasilaniem i mocą (marka i kod produktu u producentów, którzy dołączyli), pełne 3D, widoki i tabele przyłączy, rzut instalacji, pliki DXF i CSV. 39 € do 150 m² stref roboczych, 79 € od 150 do 200 m², z 3 aktualizacjami. Przy 0 błędów projekt jest dostępny zaraz po płatności online.</p></div></div><p class="sotto-prezzi">Ceny z VAT, według m² stref roboczych. Płatność online kartą lub, jeśli telefon na to pozwala, przez Apple Pay lub Google Pay; dla bardzo dużych lokali projekt kompleksowy nie jest automatyczny. Zmiany w podglądzie opłaca się kredytami: 10 kredytów 10 €, 30 kredytów 25 €. Dla profesjonalistów abonamenty od 39 € + VAT miesięcznie (47,58 € z VAT), z projektem kompleksowym opłacanym kredytami. Realistyczne wizualizacje zamawia się osobno na stronie projektu, dla każdej strefy: 12 € z VAT (9,84 € + VAT) za widok i 24 € z VAT (19,67 € + VAT) za punkt 360°. Ich przygotowanie może potrwać do 24 godzin. <a href="/pl/come-funziona.html#cf-livelli">Wszystkie ceny</a></p></div></section>
+<section class="sez cobalto" id="fiducia"><div class="wrap carte">
+  <div class="carta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><h3>Rzuty należą do użytkownika.</h3><p>Nie pokazujemy ich innym użytkownikom ani dystrybutorom bez prośby użytkownika. <a href="/en/privacy-piattaforma.html">Kto je widzi</a></p></div>
+  <div class="carta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 4 3 3-3 7 6"/><path d="M7 15l3 3 4-1 4 3"/></svg><h3>Dystrybutorzy i instalatorzy z regionu.</h3><p>Ofertę na urządzenia i montaż można zamówić u dystrybutorów i instalatorów z regionu, maksymalnie u 3 naraz, lub u jednego przez „Entrust the project”. Projekt należy do użytkownika: można z nim pójść do dowolnego dostawcy. <a href="/pl/rivenditori.html">Dystrybutorzy i instalatorzy</a></p></div>
+</div></section>
+<section class="sez" id="domande"><div class="wrap"><span class="mono">Pytania</span><h2>W skrócie.</h2><div class="faq"><details open><summary>Czy to naprawdę bezpłatne?</summary><p>Tak. Na każdym koncie pierwszy podgląd jest bezpłatny, zawsze kompletny (po weryfikacji adresu e-mail), razem z jedną zmianą. Dalej używa się kredytów: 10 kredytów 10 €, 30 kredytów 25 €, z VAT. Powyżej 500 m² stref roboczych podgląd nie jest automatyczny: można pracować strefa po strefie, każda do 500 m², albo zwrócić się do dystrybutora lub architekta. Płaci się tylko za dalsze kroki: kolejne zmiany, nowe projekty lub projekt kompleksowy.</p></details>
+<details><summary>Czy rzut jest konieczny?</summary><p>Nie. Zadajemy kilka pytań: wymiary, drzwi, okna. Wystarczy też zdjęcie lub szkic z co najmniej jednym wymiarem.</p></details>
+<details><summary>Czy podgląd wystarczy do budowy?</summary><p>Nie: służy do zrozumienia przestrzeni, gabarytów i kosztów. Na potrzeby inspekcji sanitarnej (we Włoszech: ASL), HACCP, straży pożarnej (we Włoszech: Vigili del fuoco) i formalności budowlanych potrzebny jest projekt podpisany przez samodzielnie wybranego uprawnionego specjalistę.</p></details>
+<details><summary>Kto widzi moje rzuty?</summary><p>Właściciel konta. Nasz zespół otwiera je wyłącznie na prośbę o pomoc albo przy wyrywkowej kontroli jakości, której można się sprzeciwić. Szczegóły w <a href="/en/privacy-piattaforma.html">polityce prywatności platformy</a>.</p></details>
+</div><p class="piccolo"><a href="/pl/domande.html">Wszystkie pytania</a></p></div></section>
+<section class="sez bianca riga-perche" id="perche"><div class="wrap"><p class="grande">Nie trzeba umieć rysować: wystarczy przesłać rzut, odpowiedzieć na pytania fachowe i po kilku minutach kuchnia jest gotowa do obejrzenia.</p><a class="btn btn-scuro" href="/pl/perche.html">Dlaczego Brigaplan</a></div></section>
+<section class="finale" id="prova"><div class="wrap"><p class="gigante">Test na<br><span class="lime">własnym lokalu.</span></p>
+  <p class="sotto">Pięć minut i, jeśli jest pod ręką, rzut.</p><a class="btn btn-primary" href="https://app.brigaplan.ai/registrati?lingua=en">Utwórz bezpłatny podgląd <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo" translate="no">Briga<b>plan</b></span>
+    <p>Projektowanie profesjonalnych kuchni i barów ze sztuczną inteligencją.</p>
+    <p class="nota-lingua">Regulamin i polityka prywatności są dostępne w języku włoskim i angielskim.</p>
+    <p class="foot-link"><a href="/pl/come-funziona.html">Jak to działa i ceny</a> · <a href="/pl/domande.html">Pytania</a> · <a href="/pl/perche.html">Dlaczego Brigaplan</a> · Poradniki: <a href="/en/guide/costo-cucina-professionale.html">ile kosztuje kuchnia</a>, <a href="/guide/regole-cucina-lombardia.html">przepisy ASL w Lombardii</a>, <a href="/en/guide/pizzeria-forno-legna.html">pizzeria z piecem opalanym drewnem</a>, <a href="/en/guide/cucina-sushi-ayce.html">sushi</a> · <a href="/pl/ristoratori.html">Restauratorzy</a> · <a href="/pl/rivenditori.html">Dystrybutorzy i instalatorzy</a> · <a href="/pl/architetti.html">Architekci i projektanci</a> · <a href="/pl/produttori.html">Producenci</a> · <a href="/en/condizioni.html">Regulamin</a> · <a href="/en/privacy-piattaforma.html">Prywatność</a> · <a href="https://app.brigaplan.ai/aiuto?lingua=en">Pomoc</a> · <!--email_off--><a href="mailto:info@brigaplan.ai" translate="no">info@brigaplan.ai</a><!--/email_off--></p>
+    <!-- social: inizio --><p class="foot-social" style="display:flex;gap:4px;margin-left:-8px"><a href="https://www.instagram.com/brigaplan/" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan na Instagramie" style="display:inline-flex;padding:8px"><img src="/media/social/instagram.svg" alt="" width="24" height="24"></a><a href="https://www.tiktok.com/@brigaplan" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan na TikToku" style="display:inline-flex;padding:8px"><img src="/media/social/tiktok.svg" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@Brigaplan" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan na YouTubie" style="display:inline-flex;padding:8px"><img src="/media/social/youtube.svg" alt="" width="24" height="24"></a><a href="https://www.facebook.com/profile.php?id=61597151105887" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan na Facebooku" style="display:inline-flex;padding:8px"><img src="/media/social/facebook.svg" alt="" width="24" height="24"></a></p><!-- social: fine -->
+    <p>Podgląd ma charakter orientacyjny i nie jest projektem wykonawczym. Brigaplan dostarcza funkcjonalny układ urządzeń. Na potrzeby inspekcji sanitarnej (we Włoszech: ASL), HACCP, straży pożarnej (we Włoszech: Vigili del fuoco) i formalności budowlanych potrzebny jest projekt podpisany przez samodzielnie wybranego uprawnionego specjalistę, a układ muszą zatwierdzić doradcy inwestora. Przed rozpoczęciem budowy wymiary i przyłącza sprawdza instalator.</p>
+    <p>Brigaplan · Italfrigo Service S.r.l. · Via Serviliano Lattuada 26, 20135 Milano · Tel. <span translate="no">+39 348 4096847</span> · Rejestr przedsiębiorców Milano Monza Brianza Lodi nr 06825390153 · REA MI-1120586 · C.F. e P.IVA 06825390153 · Kapitał zakładowy 46 800,00 € w pełni opłacony · <a href="/en/privacy.html">Prywatność i pliki cookie</a></p>
+    <p>Kontakt: <!--email_off--><a href="mailto:info@brigaplan.ai" translate="no">info@brigaplan.ai</a><!--/email_off--></p>
+    <p id="privacy"><strong>Prywatność i pliki cookie.</strong> Ta strona nie używa plików cookie ani narzędzi śledzących. Wizyty liczymy własnym, anonimowym licznikiem: tylko sumy według strony, języka i źródła. Usługa hostująca stronę rejestruje ze względów bezpieczeństwa adresy IP odwiedzających. Osoby zarejestrowane obowiązuje <a href="/en/privacy-piattaforma.html">polityka prywatności platformy</a> oraz <a href="/en/condizioni.html">regulamin</a>.</p>
+  </div>
+</footer>
+
+<script src="/js/s-04772de1eb57.js"></script>
+<script src="/js/home-wow-93abb2a07f99.js" defer></script>
+<script src="/js/lingua-barra-dc860483953d.js" defer></script>
+</body>
+</html>

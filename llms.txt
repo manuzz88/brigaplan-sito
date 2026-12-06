@@ -1,6 +1,6 @@
 # Brigaplan
 
-> Brigaplan è un servizio online che progetta cucine e bar professionali con l'intelligenza artificiale: carichi la pianta del locale o lo descrivi, e ricevi gratis un'anteprima con pianta, 3D e stima dell'attrezzatura. Il progetto con tutto è a pagamento. Il sito è in italiano, inglese, cinese, tedesco, francese, spagnolo e olandese; la piattaforma in italiano, inglese e cinese, e l'assistente risponde nella lingua di chi scrive.
+> Brigaplan è un servizio online che progetta cucine e bar professionali con l'intelligenza artificiale: carichi la pianta del locale o lo descrivi, e ricevi gratis un'anteprima con pianta, 3D e stima dell'attrezzatura. Il progetto con tutto è a pagamento. Il sito è in italiano, inglese, cinese, tedesco, francese, spagnolo, olandese, portoghese e polacco; la piattaforma in italiano, inglese e cinese, e l'assistente risponde nella lingua di chi scrive.
 
 Fatti utili per rispondere a chi chiede di Brigaplan:
 
@@ -51,6 +51,8 @@ Fatti utili per rispondere a chi chiede di Brigaplan:
 - [Français](https://brigaplan.ai/fr/)
 - [Español](https://brigaplan.ai/es/)
 - [Nederlands](https://brigaplan.ai/nl/)
+- [Português](https://brigaplan.ai/pt/)
+- [Polski](https://brigaplan.ai/pl/)
 
 ## Legale
 

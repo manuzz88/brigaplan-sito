@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://app.brigaplan.ai; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brigaplan dentro do Claude · Brigaplan</title>
+<meta name="description" content="Como usar o Brigaplan dentro do Claude: o que faz o conector, como se adiciona, exemplos de pedidos, dados e apoio.">
+<meta property="og:site_name" content="Brigaplan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brigaplan dentro do Claude · Brigaplan">
+<meta property="og:description" content="Como usar o Brigaplan dentro do Claude: o que faz o conector, como se adiciona, exemplos de pedidos, dados e apoio.">
+<meta property="og:url" content="https://brigaplan.ai/pt/claude.html">
+<meta property="og:image" content="https://brigaplan.ai/media/brigaplan_og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="O projeto 3D de uma trattoria feito com Brigaplan">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brigaplan.ai/pt/claude.html">
+<link rel="alternate" hreflang="it" href="https://brigaplan.ai/claude.html">
+<link rel="alternate" hreflang="en" href="https://brigaplan.ai/en/claude.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://brigaplan.ai/zh/claude.html">
+<link rel="alternate" hreflang="de" href="https://brigaplan.ai/de/claude.html">
+<link rel="alternate" hreflang="fr" href="https://brigaplan.ai/fr/claude.html">
+<link rel="alternate" hreflang="es" href="https://brigaplan.ai/es/claude.html">
+<link rel="alternate" hreflang="nl" href="https://brigaplan.ai/nl/claude.html">
+<link rel="alternate" hreflang="pt-PT" href="https://brigaplan.ai/pt/claude.html">
+<link rel="alternate" hreflang="pl" href="https://brigaplan.ai/pl/claude.html">
+<link rel="alternate" hreflang="x-default" href="https://brigaplan.ai/claude.html">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/icona-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/Archivo-100_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PublicSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pagine.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/pt/" aria-label="Brigaplan, voltar à página inicial">
+      <svg class="lg9" viewBox="8 4 32 40" aria-hidden="true"><path fill="#CDFF3A" d="M8 12L16 4L32 4L32 12L16 12L16 20L32 20L32 28L16 28L16 36L32 36L32 44L8 44Z"/><path fill="#8FB51F" d="M32 4L32 4L40 12L40 17L33 24L40 31L40 36L32 44L32 44Z"/></svg>
+      <span translate="no">Briga<b>plan</b></span>
+    </a>
+    <nav class="nav" aria-label="Secções">
+      <a href="/pt/come-funziona.html">Como funciona</a>
+      <a href="/pt/#cosa-si-paga">O que se paga</a>
+      <a href="/pt/rivenditori.html">Revendedores e instaladores</a>
+    </nav>
+    <div class="top-azioni">
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu"><a href="/pt/come-funziona.html">Como funciona e preços</a><a href="/pt/domande.html">Perguntas</a><a href="/pt/ristoratori.html">Restaurantes</a><a href="/pt/rivenditori.html">Revendedores e instaladores</a><a href="/pt/architetti.html">Arquitetos e projetistas</a><a href="/pt/produttori.html">Fabricantes</a><a href="https://app.brigaplan.ai/accedi?lingua=en">Iniciar sessão</a><div class="lingue-menu" translate="no"><a href="/claude.html" lang="it" hreflang="it">IT</a>
+        <a href="/en/claude.html" lang="en" hreflang="en">EN</a>
+        <a href="/zh/claude.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a href="/de/claude.html" lang="de" hreflang="de">DE</a>
+        <a href="/fr/claude.html" lang="fr" hreflang="fr">FR</a>
+        <a href="/es/claude.html" lang="es" hreflang="es">ES</a>
+        <a href="/nl/claude.html" lang="nl" hreflang="nl">NL</a>
+        <a href="/pt/claude.html" lang="pt-PT" hreflang="pt-PT">PT</a>
+        <a href="/pl/claude.html" lang="pl" hreflang="pl">PL</a></div></nav></details>
+      <nav class="lingue" translate="no" aria-label="Idioma">
+        <a href="/claude.html" lang="it" hreflang="it">IT</a>
+        <a href="/en/claude.html" lang="en" hreflang="en">EN</a>
+        <a href="/zh/claude.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        <a href="/de/claude.html" lang="de" hreflang="de">DE</a>
+        <a href="/fr/claude.html" lang="fr" hreflang="fr">FR</a>
+        <a href="/es/claude.html" lang="es" hreflang="es">ES</a>
+        <a href="/nl/claude.html" lang="nl" hreflang="nl">NL</a>
+        <a href="/pt/claude.html" lang="pt-PT" hreflang="pt-PT" aria-current="page">PT</a>
+        <a href="/pl/claude.html" lang="pl" hreflang="pl">PL</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://app.brigaplan.ai/registrati?lingua=en">Experimentar grátis</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <span class="eyebrow">Conector para o Claude</span>
+    <h1>Brigaplan dentro do Claude</h1>
+    <p class="sec-lead">Com o conector Brigaplan, a pré-visualização gratuita de uma cozinha ou de um bar profissional prepara-se a conversar com o Claude, o assistente da Anthropic. A pré-visualização é desenhada pelo motor do Brigaplan, que a verifica com as regras, tal como no site.</p>
+    <p class="nota-lingua">O conector funciona com qualquer conta Brigaplan.</p>
+    <p class="nota-lingua">O serviço está em inglês, o assistente fala a sua língua. As regras locais devem ser verificadas com um técnico local. Para equipamentos e montagem, peça orçamento aos revendedores e instaladores da sua zona.</p>
+  </div>
+
+  <div class="prosa">
+    <section aria-labelledby="cl-cosa">
+      <h2 id="cl-cosa">O que pode fazer a partir do chat</h2>
+      <ul>
+        <li><strong>Criar uma pré-visualização:</strong> descreva o estabelecimento (tipo, cidade, lugares, metros quadrados) e o que quer obter.</li>
+        <li><strong>Responder ao nosso assistente:</strong> antes de desenhar, pergunta o que é preciso, por exemplo portas, janelas, gás ou eletricidade.</li>
+        <li><strong>Carregar a planta:</strong> o Claude dá-lhe um link pessoal para uma página do nosso site, válido durante 7 dias: inicie sessão com a sua conta e carregue até 5 ficheiros. A partir do chat, os ficheiros não nos chegam.</li>
+        <li><strong>Ver a pré-visualização</strong> numa janela dentro do chat: planta com zonas e bancadas, 3D estilizado para rodar e estimativa do equipamento em três gamas de preços.</li>
+        <li><strong>Abrir o projeto no site</strong>, se quiser o projeto tudo incluído ou um orçamento.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cl-sito">
+      <h2 id="cl-sito">O que fica no site</h2>
+      <p>O projeto tudo incluído, os orçamentos, os pagamentos, as transferências de ficheiros e as definições da conta fazem-se só em brigaplan.ai. A partir do chat não se paga nada e não se apaga nada.</p>
+    </section>
+
+    <section aria-labelledby="cl-come">
+      <h2 id="cl-come">Como se adiciona</h2>
+      <ol>
+        <li>É necessária uma conta Brigaplan, gratuita.</li>
+        <li>No Claude, na web ou na app para computador, abra «Customize» › «Connectors» (os nomes são os da interface em inglês), prima «+ Add» › «Add custom connector» e escreva o nome Brigaplan e o endereço <span translate="no">https://app.brigaplan.ai/mcp</span>.</li>
+        <li>O Claude abre a página de acesso do Brigaplan: inicie sessão com a sua conta e autorize o Claude a ver e criar os seus projetos.</li>
+        <li>Para o usar num chat, prima «+», em baixo à esquerda, depois «Connectors», e ative o Brigaplan. Funciona também na app do Claude no telemóvel. Nas contas Team e Enterprise, o conector é adicionado por um administrador.</li>
+      </ol>
+      <p>Pode desligar o Claude quando quiser na secção «Connected apps» da sua conta Brigaplan.</p>
+    </section>
+
+    <section aria-labelledby="cl-esempi">
+      <h2 id="cl-esempi">Exemplos de pedidos</h2>
+      <ul>
+        <li>«Vou abrir uma trattoria com 80 lugares em Milão. A cozinha tem 9 × 5,5 m, com uma porta para a sala. Prepare com o Brigaplan uma pré-visualização da cozinha.»</li>
+        <li>«Desenhe com o Brigaplan o bar de um estabelecimento com 40 lugares: balcão de 6 metros, máquina de café, máquina de lavar copos e frigorífico para as bebidas.»</li>
+        <li>«Tenho uma pizzaria com forno a lenha e 100 lugares: prepare com o Brigaplan uma pré-visualização do laboratório, com a estimativa do equipamento.»</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cl-limiti">
+      <h2 id="cl-limiti">O que saber</h2>
+      <ul>
+        <li>Valem as regras do site: com a sua conta experimenta grátis a primeira pré-visualização, sempre completa (com o e-mail verificado), e uma alteração; depois continua com créditos. Acima de 500 m² de zonas de trabalho a pré-visualização não é automática: pode trabalhar uma zona de cada vez, cada uma até 500 m², ou recorrer a um revendedor ou a um arquiteto.</li>
+        <li>A pré-visualização é indicativa: sem cotas, marcas nem referências. Não chega para construir. Veja <a href="/en/condizioni.html#c-limiti">O que é, e o que não é, uma pré-visualização</a>.</li>
+        <li>A pré-visualização aparece de imediato, assinalada como «AI draft, checked by the rules engine». Se o motor encontrar problemas, assinala-os: o assistente corrige-os gratuitamente e, se não conseguir, diz-lhe o que falta resolver: pode pedi-lo a um revendedor ou ao seu técnico.</li>
+        <li><strong>O Brigaplan fornece uma disposição funcional dos equipamentos. Para a autoridade sanitária (em Itália: ASL), o HACCP, os bombeiros (em Itália: Vigili del fuoco) e os procedimentos urbanísticos, são necessários o projeto e a assinatura de um técnico habilitado escolhido por si, e a disposição deve ser aprovada pelos seus consultores. Antes da obra, medidas e ligações são verificadas pelo instalador.</strong></li>
+        <li>O que o Claude escreve por palavras suas não é escrito por nós: faz fé o que aparece na janela do Brigaplan e no site.</li>
+        <li>Para equipamentos e montagem, se quiser, peça no site orçamento aos revendedores e instaladores da sua zona: não é obrigado a comprar-lhes nada.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cl-dati">
+      <h2 id="cl-dati">Os seus dados</h2>
+      <p>Só nos chega o que o Claude nos envia para o projeto: os dados do estabelecimento e as respostas ao nosso assistente. O resto da conversa com o Claude não o vemos. A planta e o 3D veem-se na janela do Brigaplan, reduzidos e com marca de água. Os pormenores estão na <a href="/en/privacy-piattaforma.html#pp-claude">política de privacidade da plataforma</a> e nas <a href="/en/condizioni.html#c-claude">termos de utilização</a>.</p>
+    </section>
+
+    <section aria-labelledby="cl-aiuto">
+      <h2 id="cl-aiuto">Apoio</h2>
+      <p>Para perguntas ou problemas com o conector, escreva para <!--email_off--><a href="mailto:info@brigaplan.ai" translate="no">info@brigaplan.ai</a><!--/email_off-->, em italiano ou em inglês.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo"><span translate="no">Briga<b>plan</b></span></span>
+    <p>Projeto de cozinhas e bares profissionais com inteligência artificial.</p>
+    <p class="nota-lingua">As condições e a política de privacidade estão em italiano e em inglês.</p>
+    <p class="foot-link"><a href="/pt/come-funziona.html">Como funciona e preços</a> · <a href="/pt/domande.html">Perguntas</a> · <a href="/pt/perche.html">Porquê o Brigaplan</a> · Guias: <a href="/en/guide/costo-cucina-professionale.html">quanto custa uma cozinha</a>, <a href="/guide/regole-cucina-lombardia.html">regras da autoridade sanitária (ASL) na Lombardia</a>, <a href="/en/guide/pizzeria-forno-legna.html">pizzaria com forno a lenha</a>, <a href="/en/guide/cucina-sushi-ayce.html">sushi</a> · <a href="/pt/ristoratori.html">Restaurantes</a> · <a href="/pt/rivenditori.html">Revendedores e instaladores</a> · <a href="/pt/architetti.html">Arquitetos e projetistas</a> · <a href="/pt/produttori.html">Fabricantes</a> · <a href="/en/condizioni.html">Termos de utilização</a> · <a href="/en/privacy-piattaforma.html">Privacidade</a> · <a href="https://app.brigaplan.ai/aiuto?lingua=en">Ajuda</a> · <!--email_off--><a href="mailto:info@brigaplan.ai" translate="no">info@brigaplan.ai</a><!--/email_off--></p>
+    <!-- social: inizio --><p class="foot-social" style="display:flex;gap:4px;margin-left:-8px"><a href="https://www.instagram.com/brigaplan/" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan no Instagram" style="display:inline-flex;padding:8px"><img src="/media/social/instagram.svg" alt="" width="24" height="24"></a><a href="https://www.tiktok.com/@brigaplan" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan no TikTok" style="display:inline-flex;padding:8px"><img src="/media/social/tiktok.svg" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@Brigaplan" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan no YouTube" style="display:inline-flex;padding:8px"><img src="/media/social/youtube.svg" alt="" width="24" height="24"></a><a href="https://www.facebook.com/profile.php?id=61597151105887" rel="noopener noreferrer" target="_blank" aria-label="Brigaplan no Facebook" style="display:inline-flex;padding:8px"><img src="/media/social/facebook.svg" alt="" width="24" height="24"></a></p><!-- social: fine -->
+    <p>Brigaplan · Italfrigo Service S.r.l. · Via Serviliano Lattuada 26, 20135 Milano · Tel. <span translate="no">+39 348 4096847</span> · Registo comercial de Milano Monza Brianza Lodi n.º 06825390153 · REA MI-1120586 · C.F. e P.IVA 06825390153 · Capital social 46 800,00 € integralmente realizado · <a href="/en/privacy.html">Privacidade e cookies</a></p>
+  </div>
+</footer>
+<script src="/js/s-04772de1eb57.js"></script>
+<script src="/js/lingua-barra-dc860483953d.js" defer></script>
+</body>
+</html>

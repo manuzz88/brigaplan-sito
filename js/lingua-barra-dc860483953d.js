@@ -14,6 +14,8 @@
       fr: ['Cette page existe aussi en français.', 'Passer au français', 'Fermer'],
       es: ['Esta página también está en español.', 'Cambiar a español', 'Cerrar'],
       nl: ['Deze pagina is er ook in het Nederlands.', 'Naar het Nederlands', 'Sluiten'],
+      pt: ['Esta página também está disponível em português.', 'Mudar para português', 'Fechar'],
+      pl: ['Ta strona jest też dostępna po polsku.', 'Przejdź na polski', 'Zamknij'],
       zh: ['本页面也有中文版。', '切换到中文', '关闭']
     };
     var pagina = (document.documentElement.lang || 'it').slice(0, 2).toLowerCase();
@@ -37,7 +39,7 @@
     barra.className = 'lingua-barra';
     barra.setAttribute('role', 'region');
     barra.setAttribute('aria-label', t[1]);
-    barra.lang = lg === 'zh' ? 'zh-Hans' : lg;
+    barra.lang = { zh: 'zh-Hans', pt: 'pt-PT' }[lg] || lg;
     barra.innerHTML = '<p></p><a></a><button type="button" class="lingua-x"><svg viewBox="0 0 24 24" aria-hidden="true">' +
       '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
     barra.querySelector('p').textContent = t[0];
