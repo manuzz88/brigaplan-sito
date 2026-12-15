@@ -223,6 +223,9 @@ section[id] { scroll-margin-top: 12px; }
 .logo b { font-weight: 900; color: var(--lime); }
 .logo svg.lg9 { width: 21px; height: 26px; flex: none; }
 @media (max-width: 520px) { .top .logo { font-size: 1.08rem; gap: 7px; } .top .logo svg.lg9 { width: 18px; height: 22px; } }
+/* badge Google Play inglese (annuncio app v6, 15/12/2026): inizio */
+img[src$="/media/store/google-play-en.png"] { height: 59.52px !important; margin: -9.76px -9.76px -9.76px -9.76px !important; }
+/* badge Google Play inglese: fine */
 /* telefono (14/11/2026): nessuna pagina scorre di lato */
 @media (max-width: 520px) {
   h1 { font-size: min(2.4rem, 9vw); }
